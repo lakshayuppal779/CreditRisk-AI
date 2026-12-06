@@ -39,17 +39,25 @@ class LoanApplication(BaseModel): #Pydantic Model (Validation)
 
 
 @app.post('/predict')
-def predict(data : LoanApplication):
-    input_df = pd.DataFrame([data.dict()])
+def predict(data: LoanApplication):
 
-    probability = ml_model['model'].predict_proba(input_df)[:, 1][0]
+    input_df = pd.DataFrame([data.model_dump()])
 
-    prediction = int(probability >= ml_model["threshold"])
+    probability = ml_model['model'].predict_proba(input_df)[0, 1]
+
+    threshold = ml_model['threshold']
+
+    prediction = int(probability >= threshold)
+
+    # Convert NumPy types into standard Python types
+    probability = float(probability)
+    threshold = float(threshold)
+    prediction = int(prediction)
 
     return {
         "default_probability": probability,
         "default_prediction": prediction,
-        "threshold": ml_model["threshold"],
+        "threshold": threshold,
         "Result": "High Risk" if prediction == 1 else "Low Risk"
     }
 
