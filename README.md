@@ -4,6 +4,10 @@ An end-to-end Machine Learning application that evaluates loan default risk usin
 
 Credit Ledger provides an interactive web interface where users can enter applicant and loan details to estimate default probability and classify applicants into High Risk or Low Risk categories.
 
+[![Live Demo](https://img.shields.io/badge/Live%20Demo-Open%20App-22d3c5?style=for-the-badge&logo=render&logoColor=white)](https://creditrisk-ai-4nnp.onrender.com)
+
+> Note: The app runs on a free Render instance, so the first load may take up to a minute.
+
 ---
 
 ## Overview
